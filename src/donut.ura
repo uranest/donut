@@ -1,0 +1,9 @@
+use "@/math"
+use "@/posix"
+
+W i32 = 80
+H i32 = 20
+FRAME_US i32 = 30000
+
+template<T>:
+    struct Grid:
