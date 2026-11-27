@@ -7,3 +7,12 @@ FRAME_US i32 = 30000
 
 template<T>:
     struct Grid:
+        cells Array<T>
+
+        fn fill(value T):
+            self.cells.resize(W * H)
+            for i in Range::create(0, W * H):
+                self.cells[i] = value
+
+    operator [](grid &Grid, at i32) &T:
+        return &grid.cells[at]
