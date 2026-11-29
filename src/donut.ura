@@ -16,3 +16,12 @@ template<T>:
 
     operator [](grid &Grid, at i32) &T:
         return &grid.cells[at]
+
+fn donut():
+    fn glow(light i32) Color:
+        match light / 3:
+            case 0:  return Color::BLUE
+            case 1:  return Color::CYAN
+            case 2:  return Color::WHITE
+            default: return Color::YELLOW
+        return Color::YELLOW
