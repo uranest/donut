@@ -25,3 +25,12 @@ fn donut():
             case 2:  return Color::WHITE
             default: return Color::YELLOW
         return Color::YELLOW
+
+    title("a torus turns in the dark — ctrl+c ends the reel")
+    pool Heap = Heap::arena(65536)
+    @heap pool
+    screen Grid<char>
+    depth Grid<f64>
+    light Grid<i32>
+    shades String = ".,-~:;=!*#$@"
+    a f64 = 0.0
