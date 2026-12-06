@@ -62,3 +62,12 @@ fn donut():
                 inside bool = y >= 0 and y < H and x >= 0 and x < W
                 if inside and d > depth[x + W * y]:
                     at i32 = x + W * y
+                    if n < 0:
+                        n = 0
+                    depth[at] = d
+                    screen[at] = shades[n]
+                    light[at] = n
+        if not is_first: io::out($"{27 as char}[{H}A")
+        is_first = False
+        for row in Range::create(0, H):
+            io::out("  ")
