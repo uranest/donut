@@ -71,3 +71,12 @@ fn donut():
         is_first = False
         for row in Range::create(0, H):
             io::out("  ")
+            for col in Range::create(0, W):
+                at i32 = col + W * row
+                if screen[at] != ' ': paint(glow(light[at]))
+                io::out($"{screen[at]}")
+            reset()
+            io::out("\n")
+        a += 0.04
+        b += 0.02
+        cstd::usleep(FRAME_US)
