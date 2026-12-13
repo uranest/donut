@@ -7,3 +7,12 @@ Spinning ASCII donut in Ura — structs, loops, and the terminal.
 </p>
 
 ```
+┌──────────────────────────────────────┐
+│  shades = ".,-~:;=!*#$@"             │
+│  @heap arena · Grid · Range          │
+└──────────────────────────────────────┘
+```
+
+## Run
+
+```
