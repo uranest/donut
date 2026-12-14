@@ -16,3 +16,12 @@ Spinning ASCII donut in Ura — structs, loops, and the terminal.
 ## Run
 
 ```
+ura install
+ura main.ura
+./main
+```
+
+Ctrl+C stops it.
+
+## Demo video
+
