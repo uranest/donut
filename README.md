@@ -25,3 +25,12 @@ Ctrl+C stops it.
 
 ## Demo video
 
+Open `assets/ura-donut.mp4` for the same clip.
+
+## Layout
+
+```
+main.ura       entry
+src/donut.ura  the spin
+src/colors.ura color helpers
+assets/        gif + mp4
