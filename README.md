@@ -34,3 +34,12 @@ main.ura       entry
 src/donut.ura  the spin
 src/colors.ura color helpers
 assets/        gif + mp4
+```
+
+## Depends on
+
+`@/core` (and lockfile friends as needed)
+
+## See also
+
+- [uranest/ura](https://github.com/uranest/ura)
