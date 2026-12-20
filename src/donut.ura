@@ -1,4 +1,4 @@
-use "@/math"
+use "@/cstd"
 use "@/posix"
 
 W i32 = 80
@@ -28,7 +28,7 @@ fn donut():
 
     title("a torus turns in the dark — ctrl+c ends the reel")
     pool Heap = Heap::arena(65536)
-    @heap pool
+    @heap pool:
     screen Grid<char>
     depth Grid<f64>
     light Grid<i32>
@@ -44,20 +44,20 @@ fn donut():
             theta f64 = (j as f64) * 0.07
             for k in Range::create(0, 314):
                 phi f64 = (k as f64) * 0.02
-                sp f64 = math::sin(phi)
-                cp f64 = math::cos(phi)
-                st f64 = math::sin(theta)
-                ct f64 = math::cos(theta)
+                sp f64 = cstd::sin(phi)
+                cp f64 = cstd::cos(phi)
+                st f64 = cstd::sin(theta)
+                ct f64 = cstd::cos(theta)
                 circle f64 = ct + 2.0
-                d f64 = 1.0 / (sp * circle * math::sin(a) + st * math::cos(a) + 5.0)
-                t f64 = sp * circle * math::cos(a) - st * math::sin(a)
-                x i32 = (40.0 + 30.0 * d * (cp * circle * math::cos(b) - t * math::sin(b))) as i32
-                y i32 = (10.0 + 15.0 * d * (cp * circle * math::sin(b) + t * math::cos(b))) as i32
+                d f64 = 1.0 / (sp * circle * cstd::sin(a) + st * cstd::cos(a) + 5.0)
+                t f64 = sp * circle * cstd::cos(a) - st * cstd::sin(a)
+                x i32 = (40.0 + 30.0 * d * (cp * circle * cstd::cos(b) - t * cstd::sin(b))) as i32
+                y i32 = (10.0 + 15.0 * d * (cp * circle * cstd::sin(b) + t * cstd::cos(b))) as i32
                 n i32 = (8.0 * (
-                      math::cos(b) * (st * math::sin(a) - sp * ct * math::cos(a))
-                    - math::sin(a) * sp * ct
-                    - math::cos(a) * st
-                    - math::sin(b) * cp * ct
+                      cstd::cos(b) * (st * cstd::sin(a) - sp * ct * cstd::cos(a))
+                    - cstd::sin(a) * sp * ct
+                    - cstd::cos(a) * st
+                    - cstd::sin(b) * cp * ct
                 )) as i32
                 inside bool = y >= 0 and y < H and x >= 0 and x < W
                 if inside and d > depth[x + W * y]:
@@ -80,3 +80,4 @@ fn donut():
         a += 0.04
         b += 0.02
         cstd::usleep(FRAME_US)
+    @end
