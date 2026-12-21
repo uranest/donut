@@ -1,5 +1,4 @@
 use "@/cstd"
-use "@/posix"
 
 W i32 = 80
 H i32 = 20
@@ -11,7 +10,7 @@ template<T>:
 
         fn fill(value T):
             self.cells.resize(W * H)
-            for i in Range::create(0, W * H):
+            for i in Range::new(0, W * H):
                 self.cells[i] = value
 
     operator [](grid &Grid, at i32) &T:
@@ -40,9 +39,9 @@ fn donut():
         screen.fill(' ')
         depth.fill(0.0)
         light.fill(0)
-        for j in Range::create(0, 90):
+        for j in Range::new(0, 90):
             theta f64 = (j as f64) * 0.07
-            for k in Range::create(0, 314):
+            for k in Range::new(0, 314):
                 phi f64 = (k as f64) * 0.02
                 sp f64 = cstd::sin(phi)
                 cp f64 = cstd::cos(phi)
@@ -69,9 +68,9 @@ fn donut():
                     light[at] = n
         if not is_first: io::out($"{27 as char}[{H}A")
         is_first = False
-        for row in Range::create(0, H):
+        for row in Range::new(0, H):
             io::out("  ")
-            for col in Range::create(0, W):
+            for col in Range::new(0, W):
                 at i32 = col + W * row
                 if screen[at] != ' ': paint(glow(light[at]))
                 io::out($"{screen[at]}")
