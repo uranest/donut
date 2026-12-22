@@ -43,3 +43,5 @@ assets/        gif + mp4
 ## See also
 
 - [uranest/ura](https://github.com/uranest/ura)
+- [uranest.github.io/website](https://uranest.github.io/website)
+- [github.com/uranest](https://github.com/uranest)
